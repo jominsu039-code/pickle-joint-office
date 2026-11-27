@@ -1673,6 +1673,7 @@ svg.i {
 }
 
 .noteItem__meta {
+  display: block;
   margin-top: 4px;
   font-size: 13px;
   color: var(--fg-3);
