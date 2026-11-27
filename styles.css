@@ -487,6 +487,10 @@ svg.i {
   border-style: dashed;
 }
 
+.room--live {
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+
 .room--link {
   cursor: pointer;
 }
@@ -532,6 +536,7 @@ svg.i {
 
 .person {
   position: absolute;
+  z-index: 2;
   transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
@@ -777,6 +782,7 @@ svg.i {
 }
 
 .crew__id {
+  flex: 1 1 auto;
   min-width: 0;
 }
 

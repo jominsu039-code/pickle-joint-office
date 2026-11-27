@@ -320,13 +320,14 @@
     var base = String(cfg.databaseURL || '').replace(/\/+$/, '');
     var root = String(cfg.rootPath || '/jointOffice').trim().replace(/\/+$/, '');
     if (root.charAt(0) !== '/') root = '/' + root;
-    var query = cfg.databaseAuth ? '?print=silent&auth=' + encodeURIComponent(cfg.databaseAuth) : '?print=silent';
+    var auth = cfg.databaseAuth ? 'auth=' + encodeURIComponent(cfg.databaseAuth) : '';
     var data = emptyState();
     var listeners = [];
     var source = null;
 
-    function endpoint(path) {
-      return base + root + (path ? '/' + path : '') + '.json' + query;
+    function endpoint(path, streaming) {
+      var params = streaming ? auth : (auth ? auth + '&print=silent' : 'print=silent');
+      return base + root + (path ? '/' + path : '') + '.json' + (params ? '?' + params : '');
     }
 
     function emit() {
@@ -398,7 +399,7 @@
           paintLive();
           return;
         }
-        source = new EventSource(endpoint(''));
+        source = new EventSource(endpoint('', true));
         source.addEventListener('put', handlePut);
         source.addEventListener('patch', handlePatch);
         source.addEventListener('keep-alive', function () {
@@ -1330,6 +1331,7 @@
   /* ── 시작 ──────────────────────────────── */
 
   function loadConfig() {
+    if (window.__officeConfig) return Promise.resolve(window.__officeConfig);
     return fetch(CONFIG_URL, { cache: 'no-store' })
       .then(function (res) {
         if (!res.ok) return null;
@@ -1345,6 +1347,7 @@
   }
 
   function loadSeed() {
+    if (window.__officeSeed) return Promise.resolve(window.__officeSeed);
     return fetch(SEED_URL, { cache: 'no-store' })
       .then(function (res) {
         if (!res.ok) throw new Error('seed ' + res.status);
