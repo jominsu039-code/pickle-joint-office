@@ -333,9 +333,8 @@
     var listeners = [];
     var source = null;
 
-    function endpoint(path, streaming) {
-      var params = streaming ? auth : (auth ? auth + '&print=silent' : 'print=silent');
-      return base + root + (path ? '/' + path : '') + '.json' + (params ? '?' + params : '');
+    function endpoint(path) {
+      return base + root + (path ? '/' + path : '') + '.json' + (auth ? '?' + auth : '');
     }
 
     function emit() {
@@ -396,9 +395,11 @@
             paintLive();
           })
           .catch(function () {
-            status.state = 'error';
-            status.detail = '처음 상태를 받지 못했습니다';
-            paintLive();
+            if (status.state !== 'live') {
+              status.state = 'error';
+              status.detail = '처음 상태를 받지 못했습니다';
+              paintLive();
+            }
           });
 
         if (typeof EventSource !== 'function') {
@@ -407,7 +408,7 @@
           paintLive();
           return;
         }
-        source = new EventSource(endpoint('', true));
+        source = new EventSource(endpoint(''));
         source.addEventListener('put', handlePut);
         source.addEventListener('patch', handlePatch);
         source.addEventListener('keep-alive', function () {
