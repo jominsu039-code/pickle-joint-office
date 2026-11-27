@@ -134,7 +134,7 @@
 
   function noteCount() {
     var n = values(state.notes).length;
-    return n ? '쪽지 ' + n + '장' : '비어 있음';
+    return n ? n + '장' : '비어 있음';
   }
 
   function liveMeeting() {

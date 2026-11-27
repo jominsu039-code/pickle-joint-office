@@ -353,6 +353,7 @@ svg.i {
 
 .hero__card {
   display: flex;
+  text-align: left;
   align-items: center;
   gap: 12px;
   padding: 12px;
@@ -415,9 +416,10 @@ svg.i {
 
 .section__note {
   font-size: 13px;
+  line-height: 1.4;
   color: var(--fg-3);
   text-align: right;
-  max-width: 22ch;
+  max-width: 30ch;
 }
 
 /* ── 오피스 맵 ───────────────────────────── */
@@ -724,7 +726,7 @@ svg.i {
   top: 62%;
   transform: translate(-50%, -50%);
   width: 56%;
-  height: 26%;
+  height: 22%;
   border-radius: var(--r-pill);
   border: 1px solid var(--line-strong);
   background: var(--bg-card);
@@ -761,7 +763,9 @@ svg.i {
 .room__count {
   margin-top: auto;
   font-size: 13px;
+  line-height: 1.2;
   color: var(--fg-3);
+  white-space: nowrap;
 }
 
 .legend {
