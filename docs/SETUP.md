@@ -1,5 +1,12 @@
 # 연결과 배포 순서
 
+> **2026-11-28 현재 상태** — 이미 끝나 있는 부분입니다.
+> · Firebase 프로젝트 `pickle-joint-office-492b2`(Spark 무료, 싱가포르) 생성
+> · Realtime Database `/jointOffice` 생성, `data/office-seed.json` 가져오기 완료
+> · 규칙: `/jointOffice`만 읽기·쓰기 공개(30일 만료 없음)
+> · `config/firebase-config.json`에 주소 기록 → GitHub Pages 배포 완료
+> 아래 순서는 다른 계정·프로젝트로 다시 만들 때 쓰는 설명입니다.
+
 두 단계입니다. **① 무료 실시간 DB 붙이기 → ② GitHub Pages로 올리기.**
 ①을 건너뛰어도 페이지는 데모 모드로 열립니다(상태가 브라우저 안에만 저장됨).
 

@@ -30,6 +30,8 @@ GitHub Pages에 그대로 올릴 수 있고, 무료 Firebase Realtime Database�
 1. **데모 모드** — `config/firebase-config.json`이 비어 있을 때. 상태가 이 브라우저(`localStorage`)에 저장되고,
    같은 주소를 연 다른 탭과는 `BroadcastChannel`로 즉시 맞춰집니다. 주소만 열어도 화면과 상호작용을 그대로 볼 수 있습니다.
 2. **실시간 모드** — 같은 파일에 Firebase Realtime Database 주소를 넣으면 켜집니다.
+   지금 저장소의 `config/firebase-config.json`에는 `pickle-joint-office-492b2` 프로젝트의 주소가 들어 있어,
+   배포된 페이지는 바로 실시간 모드로 뜹니다.
    `EventSource`로 `text/event-stream`을 구독해 다른 쪽 변경이 바로 반영되고, 쓰기는 REST `PUT`으로 보냅니다.
    SDK를 불러오지 않아 페이지가 가볍고, 오프라인에서도 화면이 깨지지 않습니다.
 

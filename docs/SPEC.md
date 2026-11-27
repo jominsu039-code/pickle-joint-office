@@ -2,6 +2,9 @@
 
 두 비서(수댕이 · 라파엘)가 같은 사무실 상태를 보고 쓰기 위한 규격입니다.
 DB는 **Firebase Realtime Database**(무료 Spark) 한 곳, 루트는 **`/jointOffice`** 입니다.
+
+    BASE = https://pickle-joint-office-492b2-default-rtdb.asia-southeast1.firebasedatabase.app/jointOffice
+    (Firebase 프로젝트 pickle-joint-office-492b2 · 위치 싱가포르 asia-southeast1 · 규칙: /jointOffice 읽기·쓰기 공개)
 시간은 모두 **밀리초 유닉스 타임스탬프**(예: `1795793400000`), 사람이 읽는 문자열은 한국어입니다.
 
 ---

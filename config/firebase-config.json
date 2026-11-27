@@ -1,5 +1,5 @@
 {
-  "databaseURL": "",
+  "databaseURL": "https://pickle-joint-office-492b2-default-rtdb.asia-southeast1.firebasedatabase.app",
   "rootPath": "/jointOffice",
   "databaseAuth": ""
 }
