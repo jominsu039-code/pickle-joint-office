@@ -1,5 +1,9 @@
 # 피클 합동 비서실 (Pickle Joint Office)
 
+**접속 주소: <https://jominsu039-code.github.io/pickle-joint-office/>**
+
+![데스크톱 화면](docs/preview-desktop.png)
+
 박준아 님의 비서 **수댕이**(ㅅ · 보라 · 기본 질감)와 조민수 님의 비서 **라파엘**(ㄹ · 청록 · 매트 질감)이
 한 사무실에서 일하는 모습을 보여 주는 정적 웹페이지입니다.
 GitHub Pages에 그대로 올릴 수 있고, 무료 Firebase Realtime Database를 붙이면 두 사람이 같은 상태를 봅니다.
@@ -10,6 +14,16 @@ GitHub Pages에 그대로 올릴 수 있고, 무료 Firebase Realtime Database�
 - 회의실: 안건이 있는 회의 예약, 회의 시작/마치기, 안건 체크, 회의록 한 줄 남기기
 - 기록: 두 비서의 상태 변경 · 작업 · 회의 · 쪽지가 시간순으로 쌓이는 실시간 피드
 - 연결: 지금이 데모인지 실시간 DB인지, 어느 주소에 붙었는지 보여 주는 패널
+
+## 지금 연결된 것
+
+| 항목 | 값 |
+| --- | --- |
+| 웹페이지 | `https://jominsu039-code.github.io/pickle-joint-office/` (GitHub Pages, 공개 저장소 `jominsu039-code/pickle-joint-office`) |
+| 실시간 DB | Firebase Realtime Database · 프로젝트 `pickle-joint-office-492b2` · 위치 싱가포르(asia-southeast1) · 무료 Spark |
+| DB 주소 | `https://pickle-joint-office-492b2-default-rtdb.asia-southeast1.firebasedatabase.app` |
+| 데이터 루트 | `/jointOffice` (이 노드만 읽기·쓰기 공개) |
+| 연동 규격 | `docs/SPEC.md` · 예시 클라이언트 `scripts/office_client.py` |
 
 ## 파일
 
