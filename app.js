@@ -7,7 +7,7 @@
 
   var CONFIG_URL = 'config/firebase-config.json';
   var SEED_URL = 'data/office-seed.json';
-  var DEMO_KEY = 'jointOfficeDemo2';
+  var DEMO_KEY = 'jointOfficeDemo3';
   var CHANNEL_NAME = 'joint-office-live';
   var MAX_FEED = 40;
 
