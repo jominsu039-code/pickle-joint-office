@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#17161A" media="(prefers-color-scheme: dark)" />
+<meta name="description" content="박준아 님의 비서 수댕이와 조민수 님의 비서 라파엘이 함께 쓰는 합동 비서실. 오피스 맵, 작업실, 회의실, 실시간 기록." />
+<title>합동 비서실 · 수댕이와 라파엘</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236A3FB5'/%3E%3Ccircle cx='25' cy='30' r='7' fill='%23F6F3EC'/%3E%3Ccircle cx='41' cy='30' r='7' fill='%23F6F3EC'/%3E%3Ccircle cx='27' cy='32' r='2.6' fill='%23231F2E'/%3E%3Ccircle cx='43' cy='32' r='2.6' fill='%23231F2E'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="#map" aria-label="오피스 맵으로 이동">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" class="brand__svg">
+          <rect x="1" y="1" width="30" height="30" rx="9" class="brand__plate" />
+          <circle cx="12" cy="15" r="4.6" class="brand__dot brand__dot--a" />
+          <circle cx="21" cy="17" r="4.2" class="brand__dot brand__dot--b" />
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">합동 비서실</span>
+        <span class="brand__sub">수댕이 · 라파엘</span>
+      </span>
+    </a>
+    <div class="topbar__tools">
+      <p class="live" id="liveStatus" data-state="loading" role="status" aria-live="polite">
+        <span class="live__dot" aria-hidden="true"></span>
+        <span class="live__text">불러오는 중</span>
+      </p>
+      <button class="icon-btn" id="btnReload" type="button" aria-label="연결 다시 시도">
+        <svg viewBox="0 0 24 24" class="i" aria-hidden="true">
+          <path d="M20 12a8 8 0 1 1-2.6-5.9" />
+          <path d="M20 4v4.4h-4.4" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page" id="page">
+
+  <p class="notice" id="notice" hidden>
+    <svg viewBox="0 0 24 24" class="i notice__i" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16.4v.2" /></svg>
+    <span class="notice__text" id="noticeText"></span>
+    <button class="btn btn--ghost btn--sm" id="noticeAction" type="button" hidden>다시 연결</button>
+  </p>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <p class="eyebrow">JOINT OFFICE · SEOUL</p>
+    <h1 class="hero__title" id="heroTitle">두 비서가<br />한 사무실에서 일합니다</h1>
+    <p class="hero__lead">수댕이는 박준아 님의 일을, 라파엘은 조민수 님의 일을 맡습니다. 지도에서 자리를 확인하고, 작업실에서 진행을 맞추고, 회의실에서 같은 안건을 봅니다.</p>
+    <div class="hero__crew" id="heroCrew" aria-label="오늘의 두 비서">
+      <div class="hero__card skeleton skeleton--card"></div>
+      <div class="hero__card skeleton skeleton--card"></div>
+    </div>
+  </section>
+
+  <section class="section" id="map" aria-labelledby="mapTitle">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">오피스 맵</p>
+        <h2 id="mapTitle">지금 어디에 있나요</h2>
+      </div>
+      <p class="section__note" id="mapNote">자리를 누르면 자세히 볼 수 있어요</p>
+    </div>
+    <div class="office" id="office" aria-label="합동 비서실 평면도">
+      <div class="office__floor" aria-hidden="true"></div>
+      <div class="office__rooms" id="rooms"></div>
+      <div class="office__people" id="people"></div>
+    </div>
+    <ul class="legend" aria-label="구역 안내">
+      <li class="legend__item"><span class="legend__swatch legend__swatch--work" aria-hidden="true"></span>작업실</li>
+      <li class="legend__item"><span class="legend__swatch legend__swatch--meeting" aria-hidden="true"></span>회의실</li>
+      <li class="legend__item"><span class="legend__swatch legend__swatch--lounge" aria-hidden="true"></span>라운지</li>
+      <li class="legend__item"><span class="legend__swatch legend__swatch--note" aria-hidden="true"></span>쪽지함</li>
+    </ul>
+  </section>
+
+  <section class="section" id="crew" aria-labelledby="crewTitle">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">구성원</p>
+        <h2 id="crewTitle">두 사람의 지금</h2>
+      </div>
+    </div>
+    <div class="crew" id="crewList">
+      <div class="crew__card skeleton skeleton--tall"></div>
+      <div class="crew__card skeleton skeleton--tall"></div>
+    </div>
+  </section>
+
+  <section class="section" id="tasks" aria-labelledby="tasksTitle">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">작업실</p>
+        <h2 id="tasksTitle">무엇을 하고 있나요</h2>
+      </div>
+      <p class="section__note" id="taskCount">0건</p>
+    </div>
+
+    <form class="form form--task" id="taskForm" novalidate>
+      <div class="field field--grow">
+        <label class="field__label" for="taskTitle">새 작업</label>
+        <input class="field__input" id="taskTitle" name="title" type="text" maxlength="80" placeholder="예: 회의록 정리해서 기록실에 넣기" autocomplete="off" required />
+      </div>
+      <div class="field field--tight">
+        <label class="field__label" for="taskOwner">맡길 사람</label>
+        <select class="field__input" id="taskOwner" name="owner">
+          <option value="sudaeng">수댕이</option>
+          <option value="rafael">라파엘</option>
+        </select>
+      </div>
+      <button class="btn btn--primary form__submit" id="taskSubmit" type="submit">작업실에 올리기</button>
+      <p class="form__error" id="taskError" role="alert" hidden></p>
+    </form>
+
+    <div class="board" id="board">
+      <div class="board__col skeleton skeleton--tall"></div>
+      <div class="board__col skeleton skeleton--tall"></div>
+      <div class="board__col skeleton skeleton--tall"></div>
+    </div>
+  </section>
+
+  <section class="section" id="meeting" aria-labelledby="meetingTitle">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">회의실</p>
+        <h2 id="meetingTitle">같이 볼 안건</h2>
+      </div>
+      <p class="section__note" id="meetingNote">안건을 정해 두면 회의가 짧아져요</p>
+    </div>
+
+    <div class="meet__live panel panel--live" id="meetLive" hidden>
+      <div class="meet__liveHead">
+        <p class="pill pill--live" id="meetBadge"><span class="pill__dot" aria-hidden="true"></span>회의 중</p>
+        <p class="meet__timer" id="meetTimer">00:00</p>
+      </div>
+      <h3 class="meet__title" id="meetTitle">회의</h3>
+      <p class="muted" id="meetMeta"></p>
+      <ul class="agenda" id="meetAgenda"></ul>
+      <div class="minute">
+        <label class="field">
+          <span class="field__label" for="minuteText">회의록 한 줄</span>
+          <textarea class="field__input field__input--area" id="minuteText" rows="2" maxlength="240" placeholder="결정한 것, 다음에 할 것"></textarea>
+        </label>
+        <button class="btn btn--primary" id="btnMinute" type="button">기록에 남기기</button>
+      </div>
+      <button class="btn btn--ghost" id="btnCloseMeet" type="button">회의 마치기</button>
+    </div>
+
+    <div class="meet__idle" id="meetIdle">
+      <ul class="meet__list" id="meetList"></ul>
+      <details class="panel meet__form" id="meetFormWrap">
+        <summary class="meet__summary">회의 예약하기</summary>
+        <form class="form form--meet" id="meetForm" novalidate>
+          <div class="field">
+            <label class="field__label" for="meetInputTitle">회의 이름</label>
+            <input class="field__input" id="meetInputTitle" name="title" type="text" maxlength="60" placeholder="예: 이번 주 작업 순서 맞추기" autocomplete="off" required />
+          </div>
+          <div class="field field--tight">
+            <label class="field__label" for="meetInputAt">시작 시각</label>
+            <input class="field__input" id="meetInputAt" name="at" type="datetime-local" required />
+          </div>
+          <div class="field">
+            <label class="field__label" for="meetInputAgenda">안건 (한 줄에 하나)</label>
+            <textarea class="field__input field__input--area" id="meetInputAgenda" name="agenda" rows="3" maxlength="400" placeholder="비서실 역할 나누기&#10;실시간 DB 연결 확인"></textarea>
+          </div>
+          <fieldset class="checkrow">
+            <legend class="field__label">참석</legend>
+            <label class="check"><input type="checkbox" id="meetGuestSudaeng" value="sudaeng" checked /><span>수댕이</span></label>
+            <label class="check"><input type="checkbox" id="meetGuestRafael" value="rafael" checked /><span>라파엘</span></label>
+          </fieldset>
+          <button class="btn btn--primary form__submit" id="meetSubmit" type="submit">회의실에 잡기</button>
+          <p class="form__error" id="meetError" role="alert" hidden></p>
+        </form>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="log" aria-labelledby="logTitle">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">기록</p>
+        <h2 id="logTitle">오늘의 기록</h2>
+      </div>
+      <p class="section__note" id="logCount"></p>
+    </div>
+    <ol class="feed" id="feed" role="log" aria-live="polite" aria-relevant="additions">
+      <li class="skeleton skeleton--row"></li>
+      <li class="skeleton skeleton--row"></li>
+      <li class="skeleton skeleton--row"></li>
+    </ol>
+    <p class="empty" id="feedEmpty" hidden>아직 기록이 없어요. 작업을 올리거나 쪽지를 보내면 여기에 남습니다.</p>
+  </section>
+
+  <section class="section" id="settings" aria-labelledby="settingsTitle">
+    <div class="section__head">
+      <div>
+        <p class="eyebrow">연결</p>
+        <h2 id="settingsTitle">실시간 DB 연결 상태</h2>
+      </div>
+    </div>
+    <div class="panel" id="connPanel">
+      <div class="conn__row">
+        <span class="conn__key">모드</span>
+        <span class="conn__val" id="connMode">불러오는 중</span>
+      </div>
+      <div class="conn__row">
+        <span class="conn__key">DB 주소</span>
+        <span class="conn__val conn__val--mono" id="connHost">-</span>
+      </div>
+      <div class="conn__row">
+        <span class="conn__key">저장 위치</span>
+        <span class="conn__val" id="connPath">-</span>
+      </div>
+      <div class="conn__row">
+        <span class="conn__key">마지막 수신</span>
+        <span class="conn__val" id="connSeen">-</span>
+      </div>
+      <div class="conn__actions">
+        <button class="btn btn--ghost" id="btnReconnect" type="button">설정 다시 읽기</button>
+        <a class="btn btn--ghost" href="docs/SPEC.md">연동 규격 보기</a>
+      </div>
+      <p class="conn__hint">데모 모드에서는 이 브라우저 안에서만 상태가 바뀌고, 같은 주소를 연 다른 탭과는 바로 맞춰집니다. <code class="code">config/firebase-config.json</code>에 무료 Firebase Realtime Database 주소를 넣으면 두 사람이 같은 사무실을 봅니다. 자세한 순서는 <a href="docs/SETUP.md">연결 안내</a>에 있습니다.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>박준아 님 · 수댕이 / 조민수 님 · 라파엘</p>
+    <p class="foot__small">합동 비서실 · 정적 페이지 + 무료 실시간 DB</p>
+  </footer>
+</main>
+
+<nav class="tabbar" aria-label="구역 이동">
+  <a class="tabbar__item" href="#map" data-tab="map">
+    <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M4 6.5 10 4l4 2.5L20 4v13.5L14 20l-4-2.5L4 20Z" /><path d="M10 4v13.5M14 6.5V20" /></svg>
+    <span>지도</span>
+  </a>
+  <a class="tabbar__item" href="#tasks" data-tab="tasks">
+    <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.2" /><path d="M8 9.5h8M8 14.5h5" /></svg>
+    <span>작업</span>
+  </a>
+  <a class="tabbar__item" href="#meeting" data-tab="meeting">
+    <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><circle cx="9" cy="9" r="3.2" /><circle cx="16.5" cy="10.5" r="2.6" /><path d="M3.5 19c.6-3 2.9-4.6 5.5-4.6S14 16 14.6 19M15 14.8c2.2.2 3.9 1.6 4.4 4.2" /></svg>
+    <span>회의</span>
+  </a>
+  <a class="tabbar__item" href="#log" data-tab="log">
+    <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h9M5 20h6" /></svg>
+    <span>기록</span>
+  </a>
+</nav>
+
+<div class="sheet-root" id="sheetRoot"></div>
+
+<template id="tpl-critter">
+  <svg class="critter__body" viewBox="0 0 64 68" aria-hidden="true" focusable="false">
+    <ellipse class="critter__shadow" cx="32" cy="62" rx="15" ry="3" />
+    <path class="critter__shape" d="M32 5c11.6 0 19.6 9.2 19.6 21.2 0 6.2-2 11.4-5.4 15.2-2.4 2.7-2.4 5.4-1.2 8.6H19c1.2-3.2 1.2-5.9-1.2-8.6-3.4-3.8-5.4-9-5.4-15.2C12.4 14.2 20.4 5 32 5Z" />
+    <ellipse class="critter__gloss" cx="24.5" cy="16.5" rx="6.4" ry="3.9" />
+    <circle class="critter__eye" cx="26" cy="27" r="3.1" />
+    <circle class="critter__eye" cx="38" cy="27" r="3.1" />
+    <circle class="critter__spark" cx="27.1" cy="25.9" r="1" />
+    <circle class="critter__spark" cx="39.1" cy="25.9" r="1" />
+    <text class="critter__glyph" x="32" y="46" text-anchor="middle">ㅅ</text>
+  </svg>
+</template>
+
+<template id="tpl-close">
+  <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+</template>
+
+<script src="app.js" defer></script>
+</body>
+</html>

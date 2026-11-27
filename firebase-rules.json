@@ -1,0 +1,8 @@
+{
+  "rules": {
+    "jointOffice": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}
