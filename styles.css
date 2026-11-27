@@ -422,6 +422,19 @@ svg.i {
   max-width: 30ch;
 }
 
+@media (max-width: 559px) {
+  .section__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .section__note {
+    text-align: left;
+    max-width: none;
+  }
+}
+
 /* ── 오피스 맵 ───────────────────────────── */
 
 .office {
@@ -1273,6 +1286,12 @@ svg.i {
 .meet__itemMain {
   flex: 1 1 200px;
   min-width: 0;
+}
+
+@media (max-width: 559px) {
+  .meet__item .btn {
+    width: 100%;
+  }
 }
 
 .meet__itemTitle {

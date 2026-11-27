@@ -667,7 +667,7 @@
           }, critterNode(a, 52)),
           h('div', { 'class': 'crew__id' }, [
             h('p', { 'class': 'crew__name' }, a.name),
-            h('p', { 'class': 'crew__role' }, (a.role || '') + (a.owner ? ' · ' + a.owner : ''))
+            h('p', { 'class': 'crew__role' }, a.role || '')
           ]),
           h('span', { 'class': 'hero__state' }, statusPill(id))
         ]),
@@ -892,11 +892,8 @@
           h('span', { 'class': 'feed__dot', dataset: { who: item.actor || 'sudaeng', kind: item.kind || 'status' }, 'aria-hidden': 'true' }),
           h('div', { 'class': 'feed__body' }, [
             h('p', { 'class': 'feed__text' }, item.text || ''),
-            h('p', { 'class': 'feed__meta' }, [
-              h('span', null, (actor && actor.name) || item.actor || '비서실'),
-              h('span', null, kindLabel(item.kind)),
-              h('span', null, clockTime(item.at) + ' · ' + ago(item.at))
-            ])
+            h('p', { 'class': 'feed__meta' },
+              [(actor && actor.name) || item.actor || '비서실', kindLabel(item.kind), clockTime(item.at) + ' · ' + ago(item.at)].join(' · '))
           ])
         ]));
       });
