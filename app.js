@@ -7,7 +7,7 @@
 
   var CONFIG_URL = 'config/firebase-config.json';
   var SEED_URL = 'data/office-seed.json';
-  var DEMO_KEY = 'jointOfficeDemo1';
+  var DEMO_KEY = 'jointOfficeDemo2';
   var CHANNEL_NAME = 'joint-office-live';
   var MAX_FEED = 40;
 
@@ -33,13 +33,13 @@
   };
 
   var DEFAULT_ROOMS = {
-    meeting: { name: '회의실', kind: 'meeting', x: 3, y: 4, w: 44, h: 42 },
-    'work-a': { name: '작업실 A', kind: 'work', owner: 'sudaeng', x: 50, y: 4, w: 47, h: 25 },
-    'work-b': { name: '작업실 B', kind: 'work', owner: 'rafael', x: 50, y: 32, w: 47, h: 25 },
-    lounge: { name: '라운지', kind: 'lounge', x: 3, y: 49, w: 44, h: 21 },
-    note: { name: '쪽지함', kind: 'note', x: 3, y: 73, w: 21, h: 23 },
-    archive: { name: '기록실', kind: 'archive', x: 27, y: 73, w: 20, h: 23 },
-    server: { name: '서버실', kind: 'archive', x: 50, y: 60, w: 47, h: 36 }
+    meeting: { name: '회의실', kind: 'meeting', x: 3, y: 3, w: 44, h: 48 },
+    'work-a': { name: '작업실 A', kind: 'work', owner: 'sudaeng', x: 50, y: 3, w: 47, h: 29 },
+    'work-b': { name: '작업실 B', kind: 'work', owner: 'rafael', x: 50, y: 35, w: 47, h: 29 },
+    lounge: { name: '라운지', kind: 'lounge', x: 3, y: 54, w: 44, h: 18 },
+    note: { name: '쪽지함', kind: 'note', x: 3, y: 74, w: 21, h: 23 },
+    archive: { name: '기록실', kind: 'archive', x: 27, y: 74, w: 20, h: 23 },
+    server: { name: '서버실', kind: 'archive', x: 50, y: 66, w: 47, h: 31 }
   };
 
   var FALLBACK_SEED = {
@@ -130,6 +130,11 @@
   function rooms() {
     var meta = state.meta || {};
     return meta.rooms && Object.keys(meta.rooms).length ? meta.rooms : DEFAULT_ROOMS;
+  }
+
+  function noteCount() {
+    var n = values(state.notes).length;
+    return n ? '쪽지 ' + n + '장' : '비어 있음';
   }
 
   function liveMeeting() {
@@ -251,7 +256,10 @@
     }
     values(copy.assistants).forEach(function (a) { a.updatedAt = shift(a.updatedAt) || Date.now(); });
     values(copy.tasks).forEach(function (t) { t.createdAt = shift(t.createdAt); t.updatedAt = shift(t.updatedAt); });
-    values(copy.meetings).forEach(function (m) { m.at = shift(m.at); m.createdAt = shift(m.createdAt); });
+    values(copy.meetings).forEach(function (m) {
+      if (Number(m.at) && Number(m.at) < Date.now()) m.at = shift(m.at);
+      m.createdAt = shift(m.createdAt);
+    });
     values(copy.log).forEach(function (l) { l.at = shift(l.at); });
     values(copy.notes).forEach(function (n) { n.at = shift(n.at); });
     copy.meta = copy.meta || {};
@@ -580,7 +588,15 @@
         r.kind === 'work' ? h('span', { 'class': 'room__furniture', 'aria-hidden': 'true' }, [
           h('span', { 'class': 'room__desk' }),
           h('span', { 'class': 'room__screen' })
-        ]) : null
+        ]) : null,
+        r.kind === 'meeting' ? h('span', { 'class': 'room__table', 'aria-hidden': 'true' }, [
+          h('span', { 'class': 'room__seat' }),
+          h('span', { 'class': 'room__seat' }),
+          h('span', { 'class': 'room__seat' }),
+          h('span', { 'class': 'room__seat' })
+        ]) : null,
+        r.kind === 'lounge' ? h('span', { 'class': 'room__sofa', 'aria-hidden': 'true' }) : null,
+        r.kind === 'note' ? h('span', { 'class': 'room__count' }, noteCount()) : null
       ]));
     });
 
@@ -601,7 +617,7 @@
         offsetX = (idx - (meetingIds.length - 1) / 2) * 20;
       }
       var x = r.x + r.w / 2 + offsetX;
-      var y = r.y + r.h * (inMeeting ? 0.52 : 0.55);
+      var y = r.y + r.h * (inMeeting ? 0.56 : 0.63);
       var meta = statusOf(id);
       append(peopleWrap, h('button', {
         type: 'button',
@@ -610,12 +626,11 @@
         'aria-label': a.name + ', ' + meta.label + (a.task ? ', ' + a.task : ''),
         on: { click: function (ev) { openPerson(id, ev.currentTarget); } }
       }, [
-        h('span', { 'class': 'person__body' }, critterNode(a, 64)),
+        h('span', { 'class': 'person__body' }, critterNode(a)),
         h('span', { 'class': 'person__tag' }, [
           h('span', { 'class': 'person__dot person__dot--' + meta.tone, 'aria-hidden': 'true' }),
           a.name
-        ]),
-        a.task ? h('span', { 'class': 'person__say' }, oneLine(a.task, 40)) : null
+        ])
       ]));
     });
 

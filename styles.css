@@ -574,13 +574,6 @@ svg.i {
   height: 59px;
 }
 
-@media (min-width: 640px) {
-  .person .critter {
-    width: 68px;
-    height: 72px;
-  }
-}
-
 .critter__body {
   width: 100%;
   height: 100%;
@@ -725,6 +718,52 @@ svg.i {
   }
 }
 
+.room__table {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  width: 56%;
+  height: 26%;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.room__seat {
+  position: absolute;
+  width: 14px;
+  height: 7px;
+  border-radius: var(--r-pill);
+  background: var(--line-strong);
+}
+
+.room__seat:nth-child(1) { left: 12%; top: -8px; }
+.room__seat:nth-child(2) { right: 12%; top: -8px; }
+.room__seat:nth-child(3) { left: 12%; bottom: -8px; }
+.room__seat:nth-child(4) { right: 12%; bottom: -8px; }
+
+.room__sofa {
+  position: absolute;
+  left: 12%;
+  bottom: 12%;
+  width: 42%;
+  height: 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.room__count {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--fg-3);
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -757,12 +796,6 @@ svg.i {
 .crew {
   display: grid;
   gap: 12px;
-}
-
-@media (min-width: 640px) {
-  .crew {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 .crew__card {

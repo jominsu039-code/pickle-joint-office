@@ -4,13 +4,64 @@
     "officeName": "피클 합동 비서실",
     "updatedAt": 1795793400000,
     "rooms": {
-      "meeting": { "name": "회의실", "kind": "meeting", "x": 3, "y": 4, "w": 44, "h": 42 },
-      "work-a": { "name": "작업실 A", "kind": "work", "owner": "sudaeng", "x": 50, "y": 4, "w": 47, "h": 25 },
-      "work-b": { "name": "작업실 B", "kind": "work", "owner": "rafael", "x": 50, "y": 32, "w": 47, "h": 25 },
-      "lounge": { "name": "라운지", "kind": "lounge", "x": 3, "y": 49, "w": 44, "h": 21 },
-      "note": { "name": "쪽지함", "kind": "note", "x": 3, "y": 73, "w": 21, "h": 23 },
-      "archive": { "name": "기록실", "kind": "archive", "x": 27, "y": 73, "w": 20, "h": 23 },
-      "server": { "name": "서버실", "kind": "archive", "x": 50, "y": 60, "w": 47, "h": 36 }
+      "meeting": {
+        "name": "회의실",
+        "kind": "meeting",
+        "x": 3,
+        "y": 3,
+        "w": 44,
+        "h": 48
+      },
+      "work-a": {
+        "name": "작업실 A",
+        "kind": "work",
+        "owner": "sudaeng",
+        "x": 50,
+        "y": 3,
+        "w": 47,
+        "h": 29
+      },
+      "work-b": {
+        "name": "작업실 B",
+        "kind": "work",
+        "owner": "rafael",
+        "x": 50,
+        "y": 35,
+        "w": 47,
+        "h": 29
+      },
+      "lounge": {
+        "name": "라운지",
+        "kind": "lounge",
+        "x": 3,
+        "y": 54,
+        "w": 44,
+        "h": 18
+      },
+      "note": {
+        "name": "쪽지함",
+        "kind": "note",
+        "x": 3,
+        "y": 74,
+        "w": 21,
+        "h": 23
+      },
+      "archive": {
+        "name": "기록실",
+        "kind": "archive",
+        "x": 27,
+        "y": 74,
+        "w": 20,
+        "h": 23
+      },
+      "server": {
+        "name": "서버실",
+        "kind": "archive",
+        "x": 50,
+        "y": 66,
+        "w": 47,
+        "h": 31
+      }
     }
   },
   "assistants": {
@@ -78,8 +129,14 @@
       "title": "첫 합동 회의",
       "at": 1795827600000,
       "host": "sudaeng",
-      "guests": ["rafael"],
-      "agenda": ["비서실 역할 나누기", "실시간 DB 연결 확인", "이번 주 작업 순서"],
+      "guests": [
+        "rafael"
+      ],
+      "agenda": [
+        "비서실 역할 나누기",
+        "실시간 DB 연결 확인",
+        "이번 주 작업 순서"
+      ],
       "status": "scheduled",
       "createdAt": 1795793220000
     }
